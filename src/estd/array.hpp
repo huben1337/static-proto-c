@@ -14,7 +14,6 @@
 #include "./basic_contiguous_iterator.hpp"
 
 namespace estd {
-
 template<typename T>
 struct array {
 public:
@@ -99,7 +98,7 @@ public:
         initialize_data_from_other(other);
     }
 
-    constexpr array(array&& other) :
+    constexpr array(array&& other) noexcept :
         _data(other._data),
         _size(other._size)
     {
@@ -128,7 +127,7 @@ public:
         return *this;
     }
 
-    constexpr array& operator=(array&& other) {
+    constexpr array& operator=(array&& other) noexcept {
         if (this == &other) return *this;
 
         if (_data != nullptr) {
@@ -143,7 +142,7 @@ public:
         return *this;
     }
 
-    constexpr void swap(array& other) {
+    constexpr void swap(array& other) noexcept {
         std::swap(_data, other._data);
         std::swap(_size, other._size);
     }

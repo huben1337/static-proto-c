@@ -201,7 +201,7 @@ private:
         destruction_guard& operator=(const destruction_guard&) = delete;
         destruction_guard& operator=(destruction_guard&&) = delete;
 
-        ~destruction_guard() noexcept {
+        ~destruction_guard() {
             if (_constructed == allocs_count) return;
             destroy_constructed_allocations(std::make_index_sequence<allocs_count - 1>{});
         }
@@ -256,7 +256,7 @@ public:
 
     constexpr multi_alloc& operator=(const multi_alloc&) = delete;
 
-    constexpr multi_alloc& operator=(multi_alloc&& other) {
+    constexpr multi_alloc& operator=(multi_alloc&& other) noexcept {
         if (this == &other) return *this;
 
         if (_data.data() != nullptr) {
@@ -269,7 +269,7 @@ public:
         return *this;
     }
 
-    constexpr ~multi_alloc() noexcept {
+    constexpr ~multi_alloc() {
         if (_data.data() != nullptr) {
             destroy_allocations(_allocated, indecies);
         }

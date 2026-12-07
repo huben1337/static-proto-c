@@ -164,7 +164,7 @@ struct vector32 {
             other.reset();
         }
 
-        constexpr ~vector32() noexcept
+        constexpr ~vector32()
         {
             if (_data != nullptr) {
                 destroy();
