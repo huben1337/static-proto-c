@@ -98,6 +98,8 @@ int main (const int argc, const char* const* const argv) {
     Buffer ast_buffer {initial_ast_buffer};
     const lexer::StructDefinition& target_struct = lexer::lex<false>(global::input::start, identifier_map, ast_buffer, {});
 
+    global::input::start = nullptr;
+
     decode_code::generate(target_struct, std::move(output_file));
 
     auto end_ts = std::chrono::high_resolution_clock::now();
