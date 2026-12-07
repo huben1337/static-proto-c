@@ -1,9 +1,21 @@
 #!/usr/bin/env nu
 
-def main [outFile: string] {
+def main [path, outPath?, --force (-f)] {
+    let outPath = $outPath | default {
+        $path | path parse | update extension "html" | path join
+    }
+
+    if (not $force) and ($outPath | path exists) {
+        error make { msg: $"($outPath) already exists. Use --force or specify a different path." }
+    }
+
+    open --raw $path | visualizeClangTidyReport | save --force=$force $outPath
+}
+
+export def visualizeClangTidyReport []: string -> string {
     mut inside_error = false
     mut content = {}
-    for line in (open $outFile | lines) {
+    for line in ($in | ansi strip | lines) {
         if ($line | is-empty) {
             $inside_error = false
         } else {
@@ -70,9 +82,9 @@ def main [outFile: string] {
     # Combine elements into a styled wrapper document
     let final_document = $"
     <div style='max-width:800px; margin:20px auto; font-family:sans-serif;'>
-        <h1 style='color:#111; border-bottom:2px solid #eaeaea; padding-bottom:8px;'>Log Parser Summary Report</h1>
+        <h1 style='color:#111; border-bottom:2px solid #eaeaea; padding-bottom:8px;'>clang-tidy Report Summary</h1>
         ($html_report)
     </div>"
 
-    $final_document | save -f log_report.html
+    return $final_document
 }

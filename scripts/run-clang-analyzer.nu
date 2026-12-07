@@ -2,9 +2,9 @@
 
 def main [buildDir: string] {
 
-use clang-analyzer-util.nu get-avilable-checkers
+use clang-analyzer-util.nu getAvailabeCheckers
 
-let availableCheckers = get-avilable-checkers
+let availableCheckers = getAvailabeCheckers
 
 let usedCheckers = $availableCheckers
     | where { |checker: record<default: bool, name: string>| $checker.name not-like "osx|webkit|cplusplus" }

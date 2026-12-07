@@ -1,20 +1,54 @@
----
-Checks:          'clang-diagnostic-*,boost-*,bugprone-*,modernize-*,performance-*,readability-*,cppcoreguidelines-*,misc-*,linuxkernel-*,google-default-arguments,google-global-names-in-headers,google-runtime-int,google-runtime-operator,-bugprone-easily-swappable-parameters,-modernize-use-auto,-modernize-use-trailing-return-type,-modernize-use-designated-initializers,-modernize-avoid-c-arrays,-readability-identifier-length,-readability-magic-numbers,-readability-function-cognitive-complexity,-cppcoreguidelines-avoid-c-arrays,-cppcoreguidelines-avoid-magic-numbers,-cppcoreguidelines-avoid-do-while,-cppcoreguidelines-avoid-goto,-cppcoreguidelines-macro-usage,-cppcoreguidelines-pro-bounds*,-misc-static-assert,-misc-non-private-member-variables-in-classes'
-WarningsAsErrors: ''
+Checks: [
+  boost-*,
+  bugprone-*,
+  # cert- # all checks aliased
+  # concurrency- # to concurrency enabled atm
+  cppcoreguidelines-*,
+  linuxkernel-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  readability-*,
+  google-default-arguments,
+  google-explicit-constructor,
+  google-global-names-in-headers,
+  google-runtime-int,
+  google-runtime-operator,
+  clang-diagnostic-*, # Enable compiler diagnostic reporting
+  -bugprone-easily-swappable-parameters,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -modernize-use-auto,
+  -modernize-use-trailing-return-type,
+  -modernize-use-designated-initializers,
+  -modernize-avoid-c-arrays,
+  -readability-identifier-length,
+  -readability-trailing-comma, # Buggy
+  -readability-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -cppcoreguidelines-avoid-c-arrays,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-avoid-do-while,
+  -cppcoreguidelines-avoid-goto,
+  -cppcoreguidelines-macro-usage,
+  -cppcoreguidelines-pro-bounds*,
+  -misc-static-assert,
+  -misc-non-private-member-variables-in-classes,
+]
+WarningsAsErrors: ""
 HeaderFileExtensions:
-  - ''
-  - h
-  - hh
-  - hpp
-  - hxx
+- ""
+- h
+- hh
+- hpp
+- hxx
 ImplementationFileExtensions:
-  - c
-  - cc
-  - cpp
-  - cxx
-HeaderFilterRegex: '.*'
-ExcludeHeaderFilterRegex: 'nameof\.hpp'
-FormatStyle:     none
-User:            huben
-CheckOptions:    {}
-SystemHeaders:   false
+- c
+- cc
+- cpp
+- cxx
+HeaderFilterRegex: .*
+ExcludeHeaderFilterRegex: nameof\.hpp|ut\.hpp
+FormatStyle: none
+User: huben
+CheckOptions: {}
+SystemHeaders: false

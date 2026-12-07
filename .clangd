@@ -12,12 +12,12 @@ Diagnostics:
     Add: [
       boost*,
       bugprone*,
+      cppcoreguidelines*,
+      linuxkernel*,
       modernize*,
       performance*,
       readability*,
-      cppcoreguidelines*,
       misc*,
-      linuxkernel*,
       google-default-arguments,
       google-explicit-constructor,
       google-global-names-in-headers,
@@ -26,11 +26,13 @@ Diagnostics:
     ]
     Remove: [
       bugprone-easily-swappable-parameters,
+      bugprone-implicit-widening-of-multiplication-result,
       modernize-use-auto,
       modernize-use-trailing-return-type,
       modernize-use-designated-initializers,
       modernize-avoid-c-arrays,
       readability-identifier-length,
+      readability-trailing-comma,
       readability-magic-numbers,
       readability-function-cognitive-complexity,
       cppcoreguidelines-avoid-c-arrays,

@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 
-export def get-avilable-checkers []: nothing -> table<default: bool, name: string> {
+export def getAvailabeCheckers []: nothing -> table<default: bool, name: string> {
     ^analyze-build --help-checkers-verbose
     | complete
     | get stdout

@@ -208,6 +208,9 @@ target_compile_options(
   $<$<COMPILE_LANGUAGE:CXX>:-Wno-global-constructors>
   $<$<COMPILE_LANGUAGE:CXX>:-Wno-exit-time-destructors>
   # $<$<COMPILE_LANGUAGE:CXX>:-Wno-ctad-maybe-unsupported>
+  $<$<COMPILE_LANGUAGE:CXX>:-Wno-lifetime-safety-intra-tu-suggestions>
+  $<$<COMPILE_LANGUAGE:CXX>:-Wno-lifetime-safety-permissive>
+  $<$<COMPILE_LANGUAGE:CXX>:-Wno-lifetime-safety>
   $<$<COMPILE_LANGUAGE:CXX>:-Wno-missing-variable-declarations>
   $<$<COMPILE_LANGUAGE:CXX>:-Wno-unsafe-buffer-usage>
   $<$<COMPILE_LANGUAGE:CXX>:-Wno-vla-cxx-extension>
@@ -215,6 +218,7 @@ target_compile_options(
   $<$<COMPILE_LANGUAGE:CXX>:-fno-exceptions>
   $<$<COMPILE_LANGUAGE:CXX>:-fconstexpr-depth=${CONSTEXPR_DEPTH}>
   $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:Clang>>:-fconstexpr-steps=${CONSTEXPR_STEPS}>
+  $<$<AND:$<COMPILE_LANGUAGE:CXX>,$<CXX_COMPILER_ID:Clang>>:SHELL:-Xclang -lifetime-safety-max-cfg-blocks=1>
 )
 
 ############ COMMON LINKER FLAGS ############
