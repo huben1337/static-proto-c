@@ -282,16 +282,17 @@ private:
 
     tagged_data_ptr_t _data;
 
-    [[nodiscard]] static constexpr gsl::owner<AllocatedT*> alloc_handled (U capacity) {
-        gsl::owner<AllocatedT*> allocated;
+    [[nodiscard]] static constexpr gsl::owner<AllocatedT*> alloc (U capacity) {
         if constexpr (alignment > alignof(max_align_t)) {
-            allocated = static_cast<gsl::owner<AllocatedT*>>(std::aligned_alloc(alignment, capacity));
+            return static_cast<gsl::owner<AllocatedT*>>(std::aligned_alloc(alignment, capacity));
         } else {
-            allocated = static_cast<gsl::owner<AllocatedT*>>(std::malloc(capacity));
+            return static_cast<gsl::owner<AllocatedT*>>(std::malloc(capacity));
         }
+    }
 
+    [[nodiscard]] static constexpr gsl::owner<AllocatedT*> alloc_handled (U capacity) {
+        const gsl::owner<AllocatedT*> allocated = alloc(capacity);
         assert(allocated != nullptr);
-
         return allocated;
     }
 
