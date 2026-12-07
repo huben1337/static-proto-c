@@ -115,7 +115,7 @@ struct alignas(128) VeryStrictAligned {
     ints[3] = 30;
 
     doubles[0] = 0.5;
-    doubles[0] = 2.5;
+    doubles[2] = 2.5;
 
     expect(ints[0] == 0);
     expect(ints[3] == 30);
