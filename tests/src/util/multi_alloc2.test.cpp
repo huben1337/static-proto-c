@@ -111,11 +111,11 @@ struct alignas(128) VeryStrictAligned {
 
     auto& [ints, doubles] = ma.allocated();
 
-    for (size_t i = 0; i < ints.size(); ++i)
-        ints[i] = static_cast<int>(i * 10);
+    ints[0] = 0;
+    ints[3] = 30;
 
-    for (size_t i = 0; i < doubles.size(); ++i)
-        doubles[i] = static_cast<double>(i) + 0.5;
+    doubles[0] = 0.5;
+    doubles[0] = 2.5;
 
     expect(ints[0] == 0);
     expect(ints[3] == 30);

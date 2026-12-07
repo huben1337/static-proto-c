@@ -60,21 +60,21 @@ int main() {
             expect(vec.begin() + n == vec.end());
 
             expect_stats(
-                gsl::narrow_cast<int>(n),  // default_ctor
+                n,  // default_ctor
                 0,  // value_ctor
                 0,  // copy_ctor
                 0,  // move_ctor
                 0,  // copy_assign
                 0,  // move_assign
                 0,  // dtor
-                gsl::narrow_cast<int>(n)   // alive
+                n   // alive
             );
         }
 
         expect_stats(
-            gsl::narrow_cast<int>(n), 0, 0, 0,
+            n, 0, 0, 0,
             0, 0,
-            gsl::narrow_cast<int>(n),
+            n,
             0
         );
     }
@@ -667,11 +667,9 @@ int main() {
     for (uint32_t n = 0; n < 20; ++n) {
         estd::vector32<Tracked> vec{n};
 
-        expect(vec.end() - vec.begin() ==
-               static_cast<std::ptrdiff_t>(n));
+        expect(vec.end() - vec.begin() == n);
 
-        expect(vec.cend() - vec.cbegin() ==
-               static_cast<std::ptrdiff_t>(n));
+        expect(vec.cend() - vec.cbegin() == n);
     }
 };
 
@@ -1200,8 +1198,7 @@ int main() {
         while (!vec.empty()) {
             vec.pop_back();
 
-            expect(Tracked::stats.alive ==
-                   static_cast<int>(vec.size()));
+            expect(Tracked::stats.alive == vec.size());
         }
 
         expect(vec.empty());

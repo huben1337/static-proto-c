@@ -5,14 +5,14 @@
 namespace test {
 
 struct LifetimeStats {
-    int default_ctor{};
-    int value_ctor{};
-    int copy_ctor{};
-    int move_ctor{};
-    int copy_assign{};
-    int move_assign{};
-    int dtor{};
-    int alive{};
+    int64_t default_ctor{};
+    int64_t value_ctor{};
+    int64_t copy_ctor{};
+    int64_t move_ctor{};
+    int64_t copy_assign{};
+    int64_t move_assign{};
+    int64_t dtor{};
+    int64_t alive{};
 };
 
 struct Tracked {
@@ -118,14 +118,14 @@ struct TrivialValue {
 struct sl_guard {
 
     friend inline void expect_stats(
-        int default_ctor,
-        int value_ctor,
-        int copy_ctor,
-        int move_ctor,
-        int copy_assign,
-        int move_assign,
-        int dtor,
-        int alive,
+        int64_t default_ctor,
+        int64_t value_ctor,
+        int64_t copy_ctor,
+        int64_t move_ctor,
+        int64_t copy_assign,
+        int64_t move_assign,
+        int64_t dtor,
+        int64_t alive,
         const sl_guard& /*unused*/,
         const boost::ut::reflection::source_location& sl
     );
@@ -135,14 +135,14 @@ private:
 };
 
 inline void expect_stats(
-    const int default_ctor,
-    const int value_ctor,
-    const int copy_ctor,
-    const int move_ctor,
-    const int copy_assign,
-    const int move_assign,
-    const int dtor,
-    const int alive,
+    const int64_t default_ctor,
+    const int64_t value_ctor,
+    const int64_t copy_ctor,
+    const int64_t move_ctor,
+    const int64_t copy_assign,
+    const int64_t move_assign,
+    const int64_t dtor,
+    const int64_t alive,
     const sl_guard&  /*unused*/ = {},
     const boost::ut::reflection::source_location& sl = boost::ut::reflection::source_location::current()
 )  {
