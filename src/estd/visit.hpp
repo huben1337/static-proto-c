@@ -1,10 +1,10 @@
 #pragma once
 
 #include <concepts>
+#include <limits>
 #include <type_traits>
 #include <utility>
 
-#include "../estd/type_traits.hpp"
 #include "../estd/utility.hpp"
 #include "../estd/concepts.hpp"
 
@@ -93,8 +93,11 @@ namespace estd {
                 dispatch_visitor<Result, Mapper, Variants, Visitor, Args...>
                 ...
             };
-            using idx_t = estd::fitting_uint_t<sizeof...(Variants)>;
-            idx_t idx = static_cast<idx_t>(-1);
+
+            using idx_t = unsigned int;
+            static_assert(sizeof...(Variants) < std::numeric_limits<idx_t>::max());
+            
+            idx_t idx {};
             const bool matched = (
                 (variant_matches<Comparer, Mapper, Variants>(self)
                     ? ((idx = estd::variadic_t_index<Variants>::template apply<Variants...>::value), true)
